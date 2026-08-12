@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Suraj Bharadwaj Mandava Venkata — AI/ML Data Scientist</title>
+<meta name="description" content="AI/ML Data Scientist and Analytics Engineer building ETL pipelines, forecasting models, and GenAI-powered analytics workflows.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<!-- ══════════════════════════════════════════════════════════════════
+     EDIT HERE — paste your photo link and profile URLs, then save.
+     photo: any direct image URL (GitHub raw link works best), or a
+            base64 data URI: "data:image/jpeg;base64,/9j/4AAQ..."
+     Leave photo as "" and a monogram (SB) shows instead.
+     ══════════════════════════════════════════════════════════════════ -->
+<script>
+  const PROFILE = {
+    photo:    "",
+    linkedin: "#",
+    github:   "#"
+  };
+</script>
+
+<style>
+:root{
+  --paper:      #F1F5F2;
+  --paper-2:    #FFFFFF;
+  --line:       #DBE6E0;
+  --ink:        #0C1A16;
+  --muted:      #5A6B65;
+  --signal:     #0F6B52;
+  --signal-soft:#DFF0E8;
+  --validated:  #0F6B52;
+  --flag:       #C8891F;
+  --display: 'Space Grotesk', 'Segoe UI', sans-serif;
+  --body: 'IBM Plex Sans', 'Segoe UI', sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --maxw: 1120px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--body);
+  font-size:16px;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+
+/* ── ambient grid backdrop ─────────────────────────── */
+body::before{
+  content:"";position:fixed;inset:0;z-index:-2;
+  background-image:
+    linear-gradient(to right, rgba(15,107,82,.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15,107,82,.045) 1px, transparent 1px);
+  background-size:64px 64px;
+  mask-image:radial-gradient(ellipse 90% 60% at 50% 0%, #000 30%, transparent 78%);
+  -webkit-mask-image:radial-gradient(ellipse 90% 60% at 50% 0%, #000 30%, transparent 78%);
+}
+
+/* ── nav ───────────────────────────────────────────── */
+.nav{
+  position:sticky;top:0;z-index:50;
+  background:rgba(241,245,242,.85);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid transparent;
+  transition:border-color .3s ease, background .3s ease;
+}
+.nav.stuck{border-bottom-color:var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:66px}
+.mark{
+  font-family:var(--display);font-weight:700;letter-spacing:-.02em;font-size:1.02rem;
+  display:flex;align-items:center;gap:10px;
+}
+.mark i{
+  width:9px;height:9px;border-radius:50%;background:var(--signal);
+  box-shadow:0 0 0 0 rgba(15,107,82,.5);animation:beat 2.6s ease-out infinite;
+}
+@keyframes beat{
+  0%{box-shadow:0 0 0 0 rgba(15,107,82,.45)}
+  70%{box-shadow:0 0 0 11px rgba(15,107,82,0)}
+  100%{box-shadow:0 0 0 0 rgba(15,107,82,0)}
+}
+.nav-links{display:flex;gap:30px;font-size:.86rem;font-family:var(--mono)}
+.nav-links a{color:var(--muted);position:relative;padding:4px 0;transition:color .2s}
+.nav-links a::after{
+  content:"";position:absolute;left:0;bottom:0;height:1.5px;width:0;
+  background:var(--signal);transition:width .28s ease;
+}
+.nav-links a:hover{color:var(--ink)}
+.nav-links a:hover::after{width:100%}
+@media(max-width:820px){.nav-links{display:none}}
+
+/* ── hero ──────────────────────────────────────────── */
+.hero{padding:74px 0 0}
+.hero-grid{display:grid;grid-template-columns:1.55fr .85fr;gap:60px;align-items:center}
+.eyebrow{
+  font-family:var(--mono);font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--signal);display:flex;align-items:center;gap:12px;margin-bottom:22px;
+}
+.eyebrow::after{content:"";height:1px;flex:1;max-width:120px;background:linear-gradient(90deg,var(--signal),transparent)}
+h1{
+  font-family:var(--display);font-weight:700;letter-spacing:-.035em;
+  font-size:clamp(2.5rem,5.6vw,4.15rem);line-height:1.02;
+}
+h1 .l2{display:block;color:var(--muted);font-weight:500}
+.role{
+  font-family:var(--mono);font-size:.95rem;margin-top:20px;color:var(--ink);
+  padding-left:16px;border-left:2px solid var(--flag);
+}
+.thesis{margin-top:22px;font-size:1.09rem;color:var(--muted);max-width:56ch}
+.thesis b{color:var(--ink);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.chip{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--paper-2);border:1px solid var(--line);border-radius:999px;
+  padding:9px 16px;font-size:.85rem;font-family:var(--mono);color:var(--muted);
+  transition:transform .2s ease, border-color .2s ease, color .2s ease, box-shadow .2s ease;
+}
+.chip:hover{transform:translateY(-2px);border-color:var(--signal);color:var(--signal);box-shadow:0 6px 18px rgba(15,107,82,.09)}
+.chip.solid{background:var(--signal);border-color:var(--signal);color:#fff}
+.chip.solid:hover{color:#fff;box-shadow:0 8px 22px rgba(15,107,82,.28)}
+
+/* photo */
+.photo-wrap{position:relative;justify-self:center;width:100%;max-width:290px;aspect-ratio:1}
+.ring{
+  position:absolute;inset:-16px;border-radius:50%;
+  border:1px dashed rgba(15,107,82,.34);
+  animation:spin 34s linear infinite;
+}
+.ring::before{
+  content:"";position:absolute;top:-4px;left:50%;width:7px;height:7px;margin-left:-3.5px;
+  border-radius:50%;background:var(--flag);
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.photo{
+  position:absolute;inset:0;border-radius:50%;overflow:hidden;
+  background:linear-gradient(155deg,var(--signal-soft),#fff 65%);
+  border:1px solid var(--line);
+  box-shadow:0 22px 50px -22px rgba(10,38,29,.35);
+  display:grid;place-items:center;
+}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.monogram{font-family:var(--display);font-weight:700;font-size:3.6rem;color:var(--signal);letter-spacing:-.04em}
+.photo-hint{
+  position:absolute;bottom:-34px;left:0;right:0;text-align:center;
+  font-family:var(--mono);font-size:.68rem;color:var(--muted);opacity:.75;
+}
+
+/* ── signature: signal strip ───────────────────────── */
+.strip{margin-top:78px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.7),rgba(255,255,255,0))}
+.strip-in{position:relative;padding:20px 0 26px}
+.strip-legend{
+  display:flex;flex-wrap:wrap;gap:22px;font-family:var(--mono);font-size:.72rem;
+  color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px;
+}
+.strip-legend span{display:inline-flex;align-items:center;gap:7px}
+.dotk{width:8px;height:8px;border-radius:50%;display:inline-block}
+svg.signal{width:100%;height:120px;display:block;overflow:visible}
+svg.signal .base{fill:none;stroke:var(--signal);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+svg.signal .band{fill:rgba(15,107,82,.09);stroke:none}
+svg.signal .anom{fill:var(--flag)}
+svg.signal .anom circle.halo{fill:rgba(200,137,31,.30);animation:halo 2.4s ease-out infinite}
+@keyframes halo{0%{r:5;opacity:.85}70%{r:16;opacity:0}100%{r:16;opacity:0}}
+.draw{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw 2.4s cubic-bezier(.65,0,.35,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+/* ── metrics ───────────────────────────────────────── */
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:64px}
+.metric{background:var(--paper-2);padding:28px 24px;transition:background .3s ease}
+.metric:hover{background:#F7FBF9}
+.metric .num{font-family:var(--display);font-weight:700;font-size:2.3rem;letter-spacing:-.03em;color:var(--signal)}
+.metric .lbl{font-size:.87rem;color:var(--muted);margin-top:4px}
+@media(max-width:860px){.metrics{grid-template-columns:repeat(2,1fr)}}
+
+/* ── sections ──────────────────────────────────────── */
+.section{padding:104px 0}
+.s-head{display:flex;align-items:baseline;gap:18px;margin-bottom:42px}
+.s-num{font-family:var(--mono);font-size:.78rem;color:var(--signal);letter-spacing:.12em}
+.s-title{font-family:var(--display);font-weight:600;font-size:clamp(1.6rem,3.2vw,2.2rem);letter-spacing:-.03em}
+.s-rule{flex:1;height:1px;background:var(--line)}
+
+/* skills */
+.skill-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+@media(max-width:820px){.skill-grid{grid-template-columns:1fr}}
+.skill-card{
+  background:var(--paper-2);border:1px solid var(--line);border-radius:14px;padding:24px;
+  transition:transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+}
+.skill-card:hover{transform:translateY(-4px);border-color:#BFD5CB;box-shadow:0 16px 34px -20px rgba(10,38,29,.4)}
+.skill-card h3{font-family:var(--display);font-size:1rem;font-weight:600;letter-spacing:-.01em;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.skill-card h3 .bar{width:22px;height:2px;background:var(--signal);border-radius:2px}
+.tags{display:flex;flex-wrap:wrap;gap:7px}
+.tag{
+  font-family:var(--mono);font-size:.75rem;color:var(--muted);
+  background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:4px 9px;
+  transition:color .18s ease,border-color .18s ease,background .18s ease;
+}
+.tag:hover{color:var(--signal);border-color:var(--signal);background:var(--signal-soft)}
+
+/* timeline */
+.tl{position:relative;padding-left:34px}
+.tl::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:1px;background:linear-gradient(180deg,var(--signal),var(--line))}
+.job{position:relative;padding-bottom:52px}
+.job:last-child{padding-bottom:0}
+.job::before{
+  content:"";position:absolute;left:-32px;top:9px;width:15px;height:15px;border-radius:50%;
+  background:var(--paper-2);border:2px solid var(--signal);
+}
+.job-top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px}
+.job h3{font-family:var(--display);font-size:1.16rem;font-weight:600;letter-spacing:-.02em}
+.job .co{color:var(--signal);font-weight:600}
+.job .when{font-family:var(--mono);font-size:.78rem;color:var(--muted);white-space:nowrap}
+.job .sub{font-family:var(--mono);font-size:.8rem;color:var(--flag);margin-top:6px}
+.job ul{list-style:none;margin-top:16px;display:grid;gap:11px}
+.job li{position:relative;padding-left:22px;color:var(--muted);font-size:.95rem}
+.job li::before{content:"";position:absolute;left:0;top:.62em;width:9px;height:1.5px;background:var(--signal);opacity:.65}
+.job li b{color:var(--ink);font-weight:600}
+
+/* projects */
+.proj-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+@media(max-width:860px){.proj-grid{grid-template-columns:1fr}}
+.proj{
+  position:relative;background:var(--paper-2);border:1px solid var(--line);border-radius:16px;
+  padding:30px;overflow:hidden;transition:transform .35s ease, box-shadow .35s ease;
+}
+.proj::after{
+  content:"";position:absolute;inset:0;border-radius:16px;pointer-events:none;
+  background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%), rgba(15,107,82,.075), transparent 62%);
+  opacity:0;transition:opacity .35s ease;
+}
+.proj:hover{transform:translateY(-5px);box-shadow:0 26px 48px -28px rgba(10,38,29,.45)}
+.proj:hover::after{opacity:1}
+.proj .kicker{font-family:var(--mono);font-size:.73rem;letter-spacing:.14em;text-transform:uppercase;color:var(--validated)}
+.proj h3{font-family:var(--display);font-size:1.32rem;font-weight:600;letter-spacing:-.025em;margin:10px 0 6px}
+.proj .stack{font-family:var(--mono);font-size:.76rem;color:var(--muted);margin-bottom:18px}
+.proj p{color:var(--muted);font-size:.95rem;margin-bottom:12px}
+.proj p b{color:var(--ink);font-weight:600}
+.proj .out{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.pill{font-family:var(--mono);font-size:.74rem;padding:5px 11px;border-radius:999px;background:rgba(15,107,82,.10);color:var(--validated)}
+
+/* education */
+.edu-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:20px}
+@media(max-width:820px){.edu-grid{grid-template-columns:1fr}}
+.edu-card{background:var(--paper-2);border:1px solid var(--line);border-radius:14px;padding:28px}
+.edu-card h3{font-family:var(--display);font-size:1.14rem;font-weight:600;letter-spacing:-.02em}
+.edu-card .meta{color:var(--muted);font-size:.94rem;margin-top:6px}
+.edu-card .gpa{font-family:var(--mono);font-size:.8rem;color:var(--signal);margin-top:12px}
+.cert{display:flex;align-items:center;gap:12px;font-size:.94rem;color:var(--muted)}
+.cert .dotk{background:var(--validated);flex:none}
+
+/* contact */
+.contact{background:var(--ink);color:#fff;border-radius:22px;padding:64px 44px;text-align:center;position:relative;overflow:hidden}
+.contact::before{
+  content:"";position:absolute;inset:0;
+  background-image:linear-gradient(to right,rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,.05) 1px,transparent 1px);
+  background-size:52px 52px;
+  mask-image:radial-gradient(ellipse 70% 80% at 50% 0%,#000,transparent 72%);
+  -webkit-mask-image:radial-gradient(ellipse 70% 80% at 50% 0%,#000,transparent 72%);
+}
+.contact > *{position:relative}
+.contact h2{font-family:var(--display);font-weight:600;font-size:clamp(1.7rem,4vw,2.6rem);letter-spacing:-.035em}
+.contact p{color:#94AAA2;margin:16px auto 32px;max-width:48ch}
+.contact .chips{justify-content:center}
+.contact .chip{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.16);color:#DCE9E3}
+.contact .chip:hover{border-color:#fff;color:#fff;box-shadow:none}
+footer{padding:34px 0 46px;text-align:center;font-family:var(--mono);font-size:.75rem;color:var(--muted)}
+
+/* ── reveal ────────────────────────────────────────── */
+.rev{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
+.rev.in{opacity:1;transform:none}
+.load{opacity:0;transform:translateY(18px);animation:up .85s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes up{to{opacity:1;transform:none}}
+.d1{animation-delay:.05s}.d2{animation-delay:.16s}.d3{animation-delay:.27s}.d4{animation-delay:.38s}.d5{animation-delay:.5s}
+a:focus-visible,button:focus-visible{outline:2px solid var(--signal);outline-offset:3px;border-radius:6px}
+@media(max-width:920px){
+  .hero-grid{grid-template-columns:1fr;gap:48px}
+  .photo-wrap{order:-1;max-width:220px}
+  .section{padding:76px 0}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .rev,.load{opacity:1;transform:none}
+  .draw{stroke-dashoffset:0}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <div class="wrap nav-in">
+    <div class="mark"><i></i>Suraj Bharadwaj</div>
+    <div class="nav-links">
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow load d1">AI/ML Data Scientist · Fairfax, VA</div>
+      <h1 class="load d2">Suraj Bharadwaj<span class="l2">Mandava Venkata</span></h1>
+      <div class="role load d3">Forecasting · RAG &amp; agentic systems · Analytics engineering</div>
+      <p class="thesis load d3">
+        I build the pipeline end to end — from <b>2M+ raw records</b> to validated models to the
+        dashboard a stakeholder actually opens. Two-plus years across enterprise supply chain and
+        public-sector data, most recently pairing <b>GPT-4 and LangChain</b> with classical ML.
+      </p>
+      <div class="chips load d4">
+        <a class="chip solid" href="mailto:surajbharadwajmv@gmail.com">Email me</a>
+        <a class="chip" href="tel:+15712781564">(571) 278-1564</a>
+        <a class="chip" id="li" href="#" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="chip" id="gh" href="#" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+
+    <div class="photo-wrap load d2">
+      <div class="ring"></div>
+      <div class="photo" id="photoBox"><span class="monogram">SB</span></div>
+      <div class="photo-hint" id="photoHint">Add your photo link at the top of this file</div>
+    </div>
+  </div>
+
+  <!-- signature element: forecast + anomaly strip -->
+  <div class="strip load d5">
+    <div class="wrap strip-in">
+      <div class="strip-legend">
+        <span><i class="dotk" style="background:var(--signal)"></i>Forecast signal</span>
+        <span><i class="dotk" style="background:rgba(15,107,82,.25)"></i>Confidence band</span>
+        <span><i class="dotk" style="background:var(--flag)"></i>Anomalies flagged · 91% precision</span>
+      </div>
+      <svg class="signal" id="sig" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true"></svg>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="metrics rev">
+      <div class="metric"><div class="num" data-to="31" data-suffix="%">0%</div><div class="lbl">Stockouts reduced across 12 accounts</div></div>
+      <div class="metric"><div class="num" data-to="2" data-suffix="M+">0</div><div class="lbl">Records processed in ETL pipelines</div></div>
+      <div class="metric"><div class="num" data-to="40" data-suffix="%">0%</div><div class="lbl">Response accuracy gain with RAG</div></div>
+      <div class="metric"><div class="num" data-to="99.6" data-suffix="%" data-dec="1">0%</div><div class="lbl">Dam records validated geospatially</div></div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- SKILLS -->
+<section class="section" id="skills">
+  <div class="wrap">
+    <div class="s-head rev"><span class="s-num">01</span><h2 class="s-title">Technical toolkit</h2><span class="s-rule"></span></div>
+    <div class="skill-grid">
+      <div class="skill-card rev">
+        <h3><span class="bar"></span>LLM &amp; GenAI</h3>
+        <div class="tags"><span class="tag">GPT-4</span><span class="tag">PaLM</span><span class="tag">BERT</span><span class="tag">LLaMA</span><span class="tag">Mistral</span><span class="tag">Hugging Face</span><span class="tag">Summarization</span><span class="tag">Extraction</span><span class="tag">Text Classification</span><span class="tag">Prompt Engineering</span><span class="tag">Structured Outputs</span><span class="tag">Fine-Tuning (LoRA, SFT, RLHF)</span></div>
+      </div>
+      <div class="skill-card rev">
+        <h3><span class="bar"></span>RAG &amp; Vector Search</h3>
+        <div class="tags"><span class="tag">RAG Pipelines</span><span class="tag">Document Ingestion</span><span class="tag">Chunking</span><span class="tag">Embeddings</span><span class="tag">LangChain</span><span class="tag">LlamaIndex</span><span class="tag">Semantic Kernel</span><span class="tag">FAISS</span><span class="tag">ChromaDB</span><span class="tag">Pinecone</span><span class="tag">Azure AI Search</span><span class="tag">PGVector</span><span class="tag">SentenceTransformers</span></div>
+      </div>
+      <div class="skill-card rev">
+        <h3><span class="bar"></span>Agentic Workflows</h3>
+        <div class="tags"><span class="tag">LangGraph</span><span class="tag">Tool Calling</span><span class="tag">Checkpointing</span><span class="tag">Conditional Routing</span><span class="tag">Guardrails</span><span class="tag">Grounding</span><span class="tag">Citations</span><span class="tag">Refusal Behavior</span><span class="tag">Memory Mechanisms</span><span class="tag">Multi-Step Agents</span></div>
+      </div>
+      <div class="skill-card rev">
+        <h3><span class="bar"></span>GenAI Evaluation</h3>
+        <div class="tags"><span class="tag">Offline &amp; Online Eval</span><span class="tag">Test Sets</span><span class="tag">Golden Sets</span><span class="tag">Automated Metrics</span><span class="tag">Qualitative Rubrics</span><span class="tag">Human Review</span><span class="tag">Latency Monitoring</span><span class="tag">Token Usage</span><span class="tag">MLflow</span><span class="tag">Weights &amp; Biases</span></div>
+      </div>
+      <div class="skill-card rev">
+        <h3><span class="bar"></span>Traditional ML</h3>
+        <div class="tags"><span class="tag">Classification</span><span class="tag">Regression</span><span class="tag">Anomaly Detection</span><span class="tag">Recommendation Systems</span><span class="tag">scikit-learn</span><span class="tag">PyTorch</span><span class="tag">TensorFlow</span><span class="tag">XGBoost</span><span class="tag">LightGBM</span></div>
+      </div>
+      <div class="skill-card rev">
+        <h3><span class="bar"></span>Python &amp; Engineering</h3>
+        <div class="tags"><span class="tag">Python (Expert)</span><span class="tag">REST APIs</span><span class="tag">FastAPI</span><span class="tag">Flask</span><span class="tag">Docker</span><span class="tag">Git/GitHub</span><span class="tag">CI/CD</span><span class="tag">Code Reviews</span><span class="tag">Runbooks</span><span class="tag">Jupyter</span><span class="tag">Linux</span></div>
+      </div>
+      <div class="skill-card rev">
+        <h3><span class="bar"></span>Cloud &amp; Data</h3>
+        <div class="tags"><span class="tag">AWS SageMaker</span><span class="tag">Glue</span><span class="tag">Lambda</span><span class="tag">S3</span><span class="tag">EKS</span><span class="tag">EC2</span><span class="tag">Azure ML</span><span class="tag">Data Factory</span><span class="tag">Event Hubs</span><span class="tag">GCP Vertex AI</span><span class="tag">SQL</span><span class="tag">Snowflake</span><span class="tag">PostgreSQL</span><span class="tag">MongoDB</span><span class="tag">Kafka</span><span class="tag">Airflow</span><span class="tag">Databricks</span><span class="tag">Spark</span></div>
+      </div>
+      <div class="skill-card rev">
+        <h3><span class="bar"></span>Data Engineering, BI &amp; Viz</h3>
+        <div class="tags"><span class="tag">Pandas</span><span class="tag">NumPy</span><span class="tag">GeoPandas</span><span class="tag">Shapely</span><span class="tag">Power BI</span><span class="tag">Plotly Dash</span><span class="tag">Matplotlib</span><span class="tag">Seaborn</span><span class="tag">Streamlit</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="section" id="experience">
+  <div class="wrap">
+    <div class="s-head rev"><span class="s-num">02</span><h2 class="s-title">Where I've worked</h2><span class="s-rule"></span></div>
+    <div class="tl">
+
+      <article class="job rev">
+        <div class="job-top">
+          <h3>AI/ML Data Scientist · <span class="co">Blue Horse Digital</span></h3>
+          <span class="when">Jul 2026 – Present · Remote</span>
+        </div>
+        <ul>
+          <li>Tasked with improving data quality across 5+ inconsistent multi-source datasets feeding AI and analytics pipelines, built Python and SQL cleaning and validation workflows that cut downstream data errors by <b>30%</b> and improved pipeline reliability.</li>
+          <li>Built classification, regression, and clustering models using Python, SQL, and scikit-learn, applying hypothesis testing and probability-based validation; findings informed automation initiatives that reduced manual analysis time by <b>20%</b>.</li>
+          <li>Developed ETL automation scripts for data collection, validation, and workflow orchestration, cutting manual data-prep time by <b>25%</b> and improving on-time delivery of analytics deliverables.</li>
+          <li>Partnered with engineering teams on REST API integration, functional testing, and debugging, resolving pre-release defects and reducing production issues by <b>20%</b>.</li>
+          <li>Prototyped a GPT and LangChain/RAG-based workflow-automation tool to extract and summarize insights from unstructured datasets, cutting manual review time by <b>30%</b>.</li>
+        </ul>
+      </article>
+
+      <article class="job rev">
+        <div class="job-top">
+          <h3>Data Analytics Engineer · <span class="co">Appalachia Recovery Coalition</span></h3>
+          <span class="when">Jan 2026 – May 2026</span>
+        </div>
+        <div class="sub">Virginia Dam Risk Triage System, in partnership with Virginia DCR</div>
+        <ul>
+          <li>Faced with six disjointed federal/state datasets covering <b>2,712 Virginia dams</b>, designed a five-stage ETL pipeline (extraction, cleaning, schema standardization, integration, validation) in Python, Pandas, NumPy, and SQL — unifying records into one data model with 100% accuracy and scoring coverage.</li>
+          <li>Validated <b>2,702 of 2,712 records (99.6%)</b> through geospatial analysis with GeoPandas and Shapely, spatially joining 667,370 NHD flowlines against dam locations with outlier detection and missing-value profiling.</li>
+          <li>Built an interactive Power BI dashboard with five analytical views — risk scoring, geographic distribution, classification status, trend tracking, drill-down detail — cutting stakeholder risk-review time by <b>3x</b>.</li>
+          <li>Identified <b>1,412 unclassified dams (51.6%)</b> via a new hazard-classification framework, producing a prioritized Classification Campaign List that gave Virginia DCR a data-driven risk-assessment roadmap.</li>
+          <li>Presented ETL methodology, geospatial findings, and dashboard walkthroughs to Virginia DCR stakeholders and faculty advisors, translating technical results into recommendations that informed the state's dam-safety prioritization strategy.</li>
+        </ul>
+      </article>
+
+      <article class="job rev">
+        <div class="job-top">
+          <h3>Data Scientist · <span class="co">Qatasys</span></h3>
+          <span class="when">Jul 2022 – Aug 2024 · Hyderabad, India</span>
+        </div>
+        <ul>
+          <li>Tasked with closing a predictive-visibility gap in inventory planning, engineered demand-forecasting models (XGBoost, LightGBM) on <b>1.5M+ weekly records</b> with lag variables, rolling averages, and seasonality flags — cutting stockouts by <b>31%</b> and excess inventory costs by <b>22%</b> across 12 accounts.</li>
+          <li>Cleaned and consolidated 250K+ records from 6 disparate sources with Python and SQL; built and evaluated Logistic Regression, Random Forest, and K-Means models with cross-validation and hypothesis testing to reach <b>74% predictive accuracy</b>, cutting feature-selection time by 40%.</li>
+          <li>Deployed forecasting models on AWS EC2 via Flask APIs, tracked experiments in MLflow, explained predictions with SHAP, and tuned hyperparameters with Optuna — improving forecast accuracy by <b>27%</b> and cutting escalation response time by 35%.</li>
+          <li>Built live Power BI KPI dashboards paired with a GPT-3.5-powered forecast-summary tool, giving supply-chain stakeholders self-service access to model outputs and cutting ad-hoc reporting requests by <b>30%</b>.</li>
+          <li>Collaborated with supply-chain and engineering stakeholders across 12 accounts in recurring business reviews, translating model outputs into inventory-replenishment decisions.</li>
+        </ul>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="section" id="projects">
+  <div class="wrap">
+    <div class="s-head rev"><span class="s-num">03</span><h2 class="s-title">Selected projects</h2><span class="s-rule"></span></div>
+    <div class="proj-grid">
+
+      <article class="proj rev">
+        <div class="kicker">LLM-powered healthcare assistant</div>
+        <h3>MedGPT</h3>
+        <div class="stack">Python · LangChain · GPT-4 · FAISS · FastAPI · Streamlit · MongoDB · AWS</div>
+        <p>Clinical reference lookup was slow and error-prone, so I built a <b>GPT-4 + FAISS retrieval-augmented generation pipeline</b> with LangChain, deployed via Streamlit and FastAPI with MongoDB on AWS.</p>
+        <p>Structured document ingestion and chunking across a multi-source medical knowledge base, embedding content for vector search so every answer stays grounded in verified sources.</p>
+        <div class="out"><span class="pill">+40% response accuracy</span><span class="pill">−35% manual query load</span><span class="pill">Fewer hallucinated answers</span></div>
+      </article>
+
+      <article class="proj rev">
+        <div class="kicker">Energy consumption anomaly detection</div>
+        <h3>GridWatch</h3>
+        <div class="stack">Python · Apache Airflow · Isolation Forest · STL Decomposition</div>
+        <p>Abnormal smart-meter usage was being caught too late. I built an automated ETL pipeline over <b>2M+ meter readings</b> with Airflow, applying Isolation Forest and STL decomposition to flag anomalies.</p>
+        <p>Engineered configurable alerting on top of the seasonal decomposition so operations teams triage the highest-priority anomalies first.</p>
+        <div class="out"><span class="pill">91% precision</span><span class="pill">−38% reporting time</span><span class="pill">−25% mean-time-to-detect</span></div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section class="section" id="education">
+  <div class="wrap">
+    <div class="s-head rev"><span class="s-num">04</span><h2 class="s-title">Education &amp; certifications</h2><span class="s-rule"></span></div>
+    <div class="edu-grid">
+      <div class="edu-card rev">
+        <h3>M.S. in Data Analytics Engineering</h3>
+        <div class="meta">George Mason University · Fairfax, VA</div>
+        <div class="meta">Aug 2024 – May 2026</div>
+        <div class="gpa">GPA 3.7 / 4.0</div>
+      </div>
+      <div class="edu-card rev">
+        <h3>Certifications</h3>
+        <div class="meta" style="margin-bottom:14px">Verified credentials</div>
+        <div class="cert"><i class="dotk"></i>Google Data Analytics Professional Certificate — Jan 2025</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section" id="contact" style="padding-top:0">
+  <div class="wrap">
+    <div class="contact rev">
+      <h2>Open to AI/ML and data science roles</h2>
+      <p>Based in Fairfax, VA and open to relocation. If you're building something that needs pipelines, models, and RAG systems that hold up in production, let's talk.</p>
+      <div class="chips">
+        <a class="chip" href="mailto:surajbharadwajmv@gmail.com">surajbharadwajmv@gmail.com</a>
+        <a class="chip" href="tel:+15712781564">(571) 278-1564</a>
+        <a class="chip" id="li2" href="#" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="chip" id="gh2" href="#" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </div>
+  <footer>Suraj Bharadwaj Mandava Venkata · AI/ML Data Scientist · Fairfax, VA</footer>
+</section>
+
+</main>
+
+<script>
+(function(){
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* photo + links from the EDIT HERE block */
+  if (PROFILE.photo) {
+    const box = document.getElementById('photoBox');
+    box.innerHTML = '<img src="' + PROFILE.photo + '" alt="Suraj Bharadwaj Mandava Venkata">';
+    document.getElementById('photoHint').style.display = 'none';
+    box.querySelector('img').onerror = function(){
+      box.innerHTML = '<span class="monogram">SB</span>';
+      document.getElementById('photoHint').style.display = '';
+      document.getElementById('photoHint').textContent = 'Photo link did not load — check the URL';
+    };
+  }
+  ['li','li2'].forEach(id => { if(PROFILE.linkedin && PROFILE.linkedin !== '#') document.getElementById(id).href = PROFILE.linkedin; });
+  ['gh','gh2'].forEach(id => { if(PROFILE.github && PROFILE.github !== '#') document.getElementById(id).href = PROFILE.github; });
+
+  /* nav border on scroll */
+  const nav = document.getElementById('nav');
+  addEventListener('scroll', () => nav.classList.toggle('stuck', scrollY > 12), {passive:true});
+
+  /* signature signal strip */
+  const svg = document.getElementById('sig');
+  const W = 1000, H = 120, N = 150;
+  const anomAt = [34, 79, 118];
+  const pts = [], up = [], dn = [];
+  for (let i = 0; i <= N; i++) {
+    const x = (i / N) * W;
+    const t = i / N;
+    let y = 62
+      - 26 * Math.sin(t * Math.PI * 3.1)
+      - 11 * Math.sin(t * Math.PI * 7.7 + 1.1)
+      -  5 * Math.sin(t * Math.PI * 15.3 + .4)
+      - 14 * t;
+    if (anomAt.includes(i)) y -= 26;
+    pts.push([x, y]);
+    up.push([x, y - 11]);
+    dn.push([x, y + 11]);
+  }
+  const d = a => a.map((p,i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ');
+  const band = d(up) + ' L' + dn[dn.length-1][0].toFixed(1) + ' ' + dn[dn.length-1][1].toFixed(1) + ' ' +
+               dn.slice().reverse().map(p => 'L' + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ') + ' Z';
+
+  let html = '<path class="band" d="' + band + '"/>' + '<path class="base" id="ln" d="' + d(pts) + '"/>';
+  anomAt.forEach(i => {
+    const p = pts[i];
+    html += '<g class="anom"><circle class="halo" cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="5"/>'
+          + '<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="4"/></g>';
+  });
+  svg.innerHTML = html;
+
+  const ln = document.getElementById('ln');
+  if (!reduce && ln.getTotalLength) {
+    const len = ln.getTotalLength();
+    ln.style.setProperty('--len', len);
+    ln.classList.add('draw');
+    const anoms = svg.querySelectorAll('.anom');
+    anoms.forEach(g => g.style.opacity = 0);
+    setTimeout(() => anoms.forEach((g,k) => setTimeout(() => {
+      g.style.transition = 'opacity .5s ease';
+      g.style.opacity = 1;
+    }, k * 160)), 1600);
+  }
+
+  /* scroll reveal */
+  const io = new IntersectionObserver((es) => {
+    es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:.14, rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.rev').forEach((el,i) => {
+    el.style.transitionDelay = ((i % 4) * 70) + 'ms';
+    io.observe(el);
+  });
+
+  /* count-up metrics */
+  const nums = document.querySelectorAll('.metric .num');
+  const nio = new IntersectionObserver((es) => {
+    es.forEach(e => {
+      if (!e.isIntersecting) return;
+      nio.unobserve(e.target);
+      const el = e.target, to = parseFloat(el.dataset.to), dec = +(el.dataset.dec || 0), sfx = el.dataset.suffix || '';
+      if (reduce) { el.textContent = to.toFixed(dec) + sfx; return; }
+      const t0 = performance.now(), dur = 1500;
+      (function step(now){
+        const p = Math.min((now - t0) / dur, 1);
+        const eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = (to * eased).toFixed(dec) + sfx;
+        if (p < 1) requestAnimationFrame(step);
+      })(performance.now());
+    });
+  }, {threshold:.5});
+  nums.forEach(n => nio.observe(n));
+
+  /* project card cursor glow */
+  document.querySelectorAll('.proj').forEach(card => {
+    card.addEventListener('pointermove', e => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
+})();
+</script>
+</body>
+</html>
